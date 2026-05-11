@@ -1,11 +1,18 @@
 <template>
   <v-app>
-    <v-main>
+    <component :is="layout">
       <router-view />
-    </v-main>
+    </component>
   </v-app>
 </template>
 
-<script lang="ts" setup>
-  //
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+
+import AppLayout from '@/layouts/AppLayout.vue'
+import GuestLayout from '@/layouts/GuestLayout.vue'
+
+const route = useRoute()
+const layout = computed(() => (route.meta.layout === 'guest' ? GuestLayout : AppLayout))
 </script>
